@@ -6,6 +6,8 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
 description = "Photographie. Publications, séries et carnet d'images — argentique et numérique."
+# <title> de l'accueil : « Joséphine Aubé » seul ne dit rien à Google.
+homeTitle = "Joséphine Aubé — Photographie argentique & numérique"
 email = "josephineaube@gmail.com"
 instagram = "https://www.instagram.com/dansloeildejo/"
 instagram_perso = "https://www.instagram.com/josephineaube/"

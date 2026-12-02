@@ -1,3 +1,12 @@
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/anton-400.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/archivo-400.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/archivo-500.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/archivo-600.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/archivo-700.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:800;font-display:swap;src:url("/fonts/archivo-800.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/ibm-plex-mono-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/ibm-plex-mono-500.woff2") format("woff2")}
+/* Polices auto-hébergées (static/fonts/) : plus de requête bloquante vers fonts.googleapis.com. */
 /* ——— Joséphine Aubé · photographie ———
    Thème « pastel atlantique »
    Harmonie : or doux (#8a6417) ↔ bleu lagon (#1d6070) = axe COMPLÉMENTAIRE
@@ -341,3 +350,11 @@ main { padding: 0 2rem; max-width: 1240px; margin: 0 auto; }
   .stack { grid-template-columns: 1fr; gap: 1.4rem; }
   .stack figcaption { font-size: .62rem; }
 }
+
+/* Maillage interne en pied de publication (voir layouts/series/single.html) */
+.more-theme { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--ink-2)); }
+.more-theme h2 { font-size: .72rem; letter-spacing: .1em; margin-bottom: 1rem; color: var(--ink-2); }
+.more-theme ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; }
+.more-theme a { color: var(--ink); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.more-theme a:hover { border-bottom-color: var(--ink); }
+.more-theme .dim { color: var(--ink-2); }

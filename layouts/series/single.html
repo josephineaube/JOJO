@@ -29,7 +29,7 @@
     <figure>
       <a class="zoom" href="{{ with $full }}{{ .RelPermalink }}{{ end }}" data-index="{{ $i }}">
         {{ partial "picture.html" (dict "page" $ "n" $i "role" "stack" "alt" $alt
-            "loading" (cond (lt $i 3) "eager" "lazy")) }}
+            "loading" (cond (lt $i 3) "eager" "lazy") "priority" (cond (eq $i 1) "high" "")) }}
       </a>
       <figcaption>{{ $n }} / {{ $.Params.photos }}</figcaption>
     </figure>
@@ -41,6 +41,26 @@
     <a href="{{ "/series/" | relURL }}">Toutes les publications</a>
     {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ else }}<span></span>{{ end }}
   </nav>
+
+  {{- /* Maillage interne : Google ne voit que des liens texte, pas les puces ?theme= (JS).
+         On sort 4 autres publications du premier thème de la page. */ -}}
+  {{ with $themes }}{{ $first := index . 0 }}
+  <section class="more-theme">
+    <h2 class="mono">Dans le même thème — {{ $first.label }}</h2>
+    <ul>
+      {{ $count := 0 }}
+      {{ range $first.slugs }}
+        {{ if and (lt $count 4) (ne . $slug) }}
+          {{ with site.GetPage (printf "series/%s" .) }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.lieu }} <span class="dim">· {{ . }}</span>{{ end }}</li>
+          {{ $count = add $count 1 }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </ul>
+    <p><a class="mono" href="{{ "/series/" | relURL }}?theme={{ $first.id }}">Tout le thème {{ $first.label }} →</a></p>
+  </section>
+  {{ end }}
 </article>
 
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visionneuse">

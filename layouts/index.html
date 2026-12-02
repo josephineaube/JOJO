@@ -30,15 +30,16 @@
     <p class="mono dim">Les premières images de quatre séries</p>
   </div>
   <div class="pay-grid">
-    {{ range $data.paysages }}
-    {{ $slug := .slug }}{{ $n := .photo }}
+    {{ range $i, $e := $data.paysages }}
+    {{ $slug := $e.slug }}{{ $n := $e.photo }}
     {{ with site.GetPage (printf "series/%s" $slug) }}
     {{ $t := .Title }}
     {{ $alt := printf "%s — paysage" $t }}
     {{ with .Params.lieu }}{{ $alt = printf "%s, %s" $t . }}{{ end }}
     <a class="pay-tile" href="{{ .RelPermalink }}">
       <div class="pay-img">
-        {{ partial "picture.html" (dict "page" . "n" $n "role" "feature" "alt" $alt) }}
+        {{ partial "picture.html" (dict "page" . "n" $n "role" "feature" "alt" $alt
+            "loading" (cond (lt $i 2) "eager" "lazy") "priority" (cond (eq $i 0) "high" "")) }}
       </div>
       <p class="mono dim">Nº {{ .Params.number }} · {{ .Title }}{{ with .Params.lieu }} · {{ . }}{{ end }}</p>
     </a>
@@ -53,19 +54,20 @@
     <p class="mono dim"><a class="arrow" href="{{ "/series/" | relURL }}">Tout l’archive →</a></p>
   </div>
   <div class="pub-grid">
-    {{ range first 4 $pubs }}
-    {{ $t := .Title }}
+    {{ range $i, $e := first 4 $pubs }}
+    {{ $t := $e.Title }}
     {{ $alt := printf "%s — photographie de couverture" $t }}
-    {{ with .Params.lieu }}{{ $alt = printf "%s, %s" $t . }}{{ end }}
-    {{ with .Params.appareil }}{{ $alt = printf "%s, %s" $alt . }}{{ end }}
-    <a class="pub" href="{{ .RelPermalink }}">
+    {{ with $e.Params.lieu }}{{ $alt = printf "%s, %s" $t . }}{{ end }}
+    {{ with $e.Params.appareil }}{{ $alt = printf "%s, %s" $alt . }}{{ end }}
+    <a class="pub" href="{{ $e.RelPermalink }}">
       <div class="thumb">
-        {{ partial "picture.html" (dict "page" . "n" 1 "role" "card" "alt" $alt) }}
+        {{ partial "picture.html" (dict "page" $e "n" 1 "role" "card" "alt" $alt
+            "loading" (cond (lt $i 2) "eager" "lazy") "priority" (cond (eq $i 0) "high" "")) }}
       </div>
       <div class="pub-meta">
-        <span class="mono num">Nº {{ .Params.number }} · {{ .Date.Format "01.2006" }}</span>
-        <h3>{{ .Title }}</h3>
-        <p class="mono dim">{{ with .Params.lieu }}{{ . }} · {{ end }}{{ with .Params.appareil }}{{ . }} · {{ end }}{{ .Params.photos }} photographies</p>
+        <span class="mono num">Nº {{ $e.Params.number }} · {{ $e.Date.Format "01.2006" }}</span>
+        <h3>{{ $e.Title }}</h3>
+        <p class="mono dim">{{ with $e.Params.lieu }}{{ . }} · {{ end }}{{ with $e.Params.appareil }}{{ . }} · {{ end }}{{ $e.Params.photos }} photographies</p>
       </div>
     </a>
     {{ end }}

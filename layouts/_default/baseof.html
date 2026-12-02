@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if eq .Kind "404" }}Page introuvable · {{ else if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <title>{{ if eq .Kind "404" }}Page introuvable · {{ else if .IsHome }}{{ site.Params.homeTitle }}{{ else if and (eq .Section "series") (not .IsSection) }}{{ .Title }} — {{ .Params.photos }} photographies · {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   {{ partial "seo.html" . }}
   <meta name="theme-color" content="#f6f5ec">
   <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
@@ -11,9 +11,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="{{ "icon-192.png" | relURL }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="{{ "fonts/archivo-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/ibm-plex-mono-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 </head>

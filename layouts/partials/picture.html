@@ -20,7 +20,7 @@
           srcset="{{ printf "%s-400.webp" $thumb | relURL }} 400w, {{ printf "%s.webp" $thumb | relURL }} 760w, {{ printf "%s-900.webp" (printf "full/%s/%s" $slug $n) | relURL }} 900w"
           sizes="{{ $sizes }}">
   <img src="{{ printf "%s.webp" $thumb | relURL }}" width="760" height="950"
-       alt="{{ $alt }}" loading="{{ .loading | default "lazy" }}" decoding="async">
+       alt="{{ $alt }}" loading="{{ .loading | default "lazy" }}"{{ with .priority }} fetchpriority="{{ . }}"{{ end }} decoding="async">
 </picture>
 {{- else if eq $role "stack" -}}
 {{- /* Page publication : ratio NATUREL (pas de recadrage), vignettes 400/760 px,
@@ -37,7 +37,7 @@
           srcset="{{ printf "%s-400.webp" $thumb | relURL }} 400w, {{ printf "%s.webp" $thumb | relURL }} 760w, {{ printf "%s-900.webp" (printf "full/%s/%s" $slug $n) | relURL }} 900w"
           sizes="{{ $sizes }}">
   <img src="{{ printf "%s.webp" $thumb | relURL }}" width="760" height="{{ $h }}"
-       alt="{{ $alt }}" loading="{{ .loading | default "lazy" }}" decoding="async">
+       alt="{{ $alt }}" loading="{{ .loading | default "lazy" }}"{{ with .priority }} fetchpriority="{{ . }}"{{ end }} decoding="async">
 </picture>
 {{- else -}}
 {{- $sizes := .sizes -}}
@@ -52,6 +52,6 @@
           srcset="{{ printf "%s-400.webp" $thumb | relURL }} 400w, {{ printf "%s.webp" $thumb | relURL }} 760w"
           sizes="{{ $sizes }}">
   <img src="{{ printf "%s.webp" $thumb | relURL }}" width="760" height="950"
-       alt="{{ $alt }}" loading="{{ .loading | default "lazy" }}" decoding="async">
+       alt="{{ $alt }}" loading="{{ .loading | default "lazy" }}"{{ with .priority }} fetchpriority="{{ . }}"{{ end }} decoding="async">
 </picture>
 {{- end -}}
