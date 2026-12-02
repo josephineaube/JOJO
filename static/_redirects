@@ -1,0 +1,5 @@
+# Redirections 301 des URL renommées (séries « Sans titre » → titres définitifs).
+# Cloudflare Pages lit ce fichier au déploiement (il n'est pas servi comme asset).
+/series/sans-titre-2025-11/ /series/etincelles/ 301
+/series/sans-titre-2025-11-2/ /series/novembre-au-soleil/ 301
+/series/sans-titre-2025-12/ /series/set-de-nuit/ 301
